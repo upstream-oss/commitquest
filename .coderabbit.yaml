@@ -94,3 +94,15 @@ reviews:
         domain logic (a battle outcome as a pure function of explicit inputs: seed, both sides' data
         and rules version), safe concurrency and idempotency, outside systems behind injected
         interfaces, one implementation of each rule, and a stable account id beside the username.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - ".claude/skills/review-pr/CHECKLIST.md"
+      - "docs/PRD.md"
