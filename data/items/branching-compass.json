@@ -4,5 +4,6 @@
   "description": "Its needle marks the cleanest route through a crowded commit history.",
   "rarity": "rare",
   "stat_bonus": { "dex": 4 },
-  "effect": "Points toward a reviewable sequence of changes"
+  "effect": "Points toward a reviewable sequence of changes",
+  "slot": "trinket"
 }

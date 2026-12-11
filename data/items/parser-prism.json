@@ -4,5 +4,6 @@
   "description": "A many-sided lens that separates tangled syntax into readable pieces.",
   "rarity": "rare",
   "stat_bonus": { "int": 4 },
-  "effect": "Makes complex input rules easier to inspect"
+  "effect": "Makes complex input rules easier to inspect",
+  "slot": "head"
 }

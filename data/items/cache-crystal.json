@@ -4,5 +4,6 @@
   "description": "A cool blue shard that remembers work already completed.",
   "rarity": "common",
   "stat_bonus": { "dex": 2 },
-  "effect": "A reminder to reuse results instead of repeating slow work"
+  "effect": "A reminder to reuse results instead of repeating slow work",
+  "slot": "head"
 }

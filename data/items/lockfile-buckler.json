@@ -4,5 +4,6 @@
   "description": "A sturdy little shield stamped with the exact versions it protects.",
   "rarity": "rare",
   "stat_bonus": { "con": 4 },
-  "effect": "Keeps a release's dependency versions together"
+  "effect": "Keeps a release's dependency versions together",
+  "slot": "offhand"
 }

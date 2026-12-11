@@ -44,6 +44,15 @@
       "type": "string",
       "description": "Special effect description (for display, not gameplay logic yet)",
       "maxLength": 200
+    },
+    "slot": {
+      "type": "string",
+      "enum": ["weapon", "offhand", "head", "body", "trinket"],
+      "description": "Equipment slot. An item without one cannot be equipped yet (ADR-0001 D7)"
+    },
+    "unique": {
+      "type": "boolean",
+      "description": "Can be owned only once; a second drop is skipped"
     }
   }
 }

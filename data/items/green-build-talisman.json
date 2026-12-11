@@ -4,5 +4,6 @@
   "description": "A polished token that glows after the full test suite passes.",
   "rarity": "epic",
   "stat_bonus": { "str": 4, "con": 2 },
-  "effect": "A small reminder that reliable builds are earned"
+  "effect": "A small reminder that reliable builds are earned",
+  "slot": "body"
 }

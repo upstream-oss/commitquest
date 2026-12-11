@@ -4,5 +4,7 @@
   "description": "A silver release marker that never moves after it is placed.",
   "rarity": "legendary",
   "stat_bonus": { "str": 5, "int": 3 },
-  "effect": "Makes a release's exact source easy to identify"
+  "effect": "Makes a release's exact source easy to identify",
+  "slot": "weapon",
+  "unique": true
 }

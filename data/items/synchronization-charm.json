@@ -4,5 +4,6 @@
   "description": "Two interlocking rings that keep competing tasks from stepping on each other.",
   "rarity": "uncommon",
   "stat_bonus": { "con": 3 },
-  "effect": "Encourages predictable coordination between concurrent work"
+  "effect": "Encourages predictable coordination between concurrent work",
+  "slot": "trinket"
 }
