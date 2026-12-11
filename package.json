@@ -7,17 +7,47 @@
   "bin": {
     "commitquest": "src/index.js"
   },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "src",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test && node scripts/validate.js"
+    "validate": "node scripts/validate.js",
+    "lint": "eslint .",
+    "format": "prettier --write src tests eslint.config.js",
+    "format:check": "prettier --check src tests eslint.config.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\" \"test/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage \"tests/unit/**/*.test.js\" \"test/**/*.test.js\"",
+    "test": "npm run test:unit && npm run validate"
   },
-  "keywords": ["github", "rpg", "gamification", "cli"],
+  "keywords": [
+    "github",
+    "rpg",
+    "gamification",
+    "cli"
+  ],
   "license": "MIT",
-  "dependencies": {
-    "ajv": "^8.17.1"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/upstream-oss/commitquest.git"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
   }
 }

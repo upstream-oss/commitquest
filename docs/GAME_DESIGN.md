@@ -1,5 +1,8 @@
 # Game Design Document
 
+> **SUPERSEDED:** This file is kept for history. The normative design is
+> `docs/PRD.md` plus `docs/architecture/*`; where they differ, the PRD wins.
+
 This document describes CommitQuest's game mechanics. Everything here is a
 proposal — discuss changes in the issues.
 

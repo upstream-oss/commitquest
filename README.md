@@ -183,19 +183,19 @@ git clone https://github.com/<your-username>/commitquest.git
 cd commitquest
 ```
 
-### Step 3: Make sure you have Node.js 18+
+### Step 3: Make sure you have Node.js 22+
 
 ```bash
 node --version
 ```
 
-If that says `v18` or higher, skip ahead. Otherwise install it:
+If that says `v22` or higher, skip ahead. Otherwise install it:
 
 ```bash
 # Using nvm (recommended)
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-nvm install 18
-nvm use 18
+nvm install 22
+nvm use 22
 ```
 
 Or download it from [nodejs.org](https://nodejs.org).
@@ -210,6 +210,14 @@ npm test
 The test command runs loader tests and validates the full content directory.
 Errors include the filename, content type, content ID when available, and JSON
 property path.
+
+Working on code? These are the checks CI runs:
+
+```bash
+npm run lint        # ESLint, including engine/CLI boundary rules
+npm run typecheck   # tsc --noEmit over JSDoc types (checkJs)
+npm test            # unit and loader tests, then content validation
+```
 
 ### Step 5: Connect to upstream
 

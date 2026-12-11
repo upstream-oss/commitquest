@@ -1,19 +1,61 @@
-name: Validate Game Data
+name: CI
 
+# Runs on every push/PR (fixes the former data/**-only trigger; REPOSITORY_AUDIT,
+# INTEGRATION_PLAN §1). No secrets and no network access to GitHub's API are needed:
+# tests use no engine yet.
 on:
   push:
     branches: [main]
-    paths: ['data/**']
   pull_request:
-    paths: ['data/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  validate:
+  quality:
+    name: quality (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test # content validation + unit tests
+
+  package:
+    name: npm pack contents
+    needs: quality
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Verify tarball contents (src, data, README, LICENSE; no tests)
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e "
+            const files = require('./pack.json')[0].files.map(f => f.path);
+            const must = ['src/index.js', 'src/shared/errors.js', 'README.md', 'LICENSE', 'package.json'];
+            const missing = must.filter(m => !files.includes(m));
+            const bad = files.filter(f => /^(tests|docs|\.github)\//.test(f) || /\.env/.test(f));
+            if (!files.some(f => f.startsWith('data/'))) missing.push('data/**');
+            if (missing.length || bad.length) { console.error({ missing, bad }); process.exit(1); }
+            console.log(files.length + ' files OK');
+          "
