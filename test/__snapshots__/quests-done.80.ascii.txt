@@ -1,0 +1,11 @@
+Quests    Active (3)   Done (2)
+
+> Issue Slayer  +50 XP
+   Close issue acme/web-app#42.
+   [ok] QUEST COMPLETED
+
+  First Blood  +50 XP
+   Merge your first pull request.
+   [ok] QUEST COMPLETED
+
+Left/Right tabs - Up/Down move - q back

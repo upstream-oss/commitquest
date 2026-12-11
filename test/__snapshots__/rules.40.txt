@@ -1,0 +1,12 @@
+╔════════════════════════════════════╗
+║          How you level up          ║
+╠════════════════════════════════════╣
+║                                    ║
+║ ● Commit pushed   → +10 XP         ║
+║ ● PR merged       → ⚔ Boss battle  ║
+║ ● PR review       → +25 XP         ║
+║ ● Issue closed    → ✔ Quest comple…║
+║ ● 7-day streak    → ⚡ XP multipli…║
+║                                    ║
+║ Your real GitHub work is the game.…║
+╚════════════════════════════════════╝

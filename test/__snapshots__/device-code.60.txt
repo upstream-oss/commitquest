@@ -1,0 +1,9 @@
+╔══════════════════════════════════════════════╗
+║             Sign in with GitHub              ║
+╠══════════════════════════════════════════════╣
+║                                              ║
+║ 1. Open  https://github.com/login/device     ║
+║ 2. Enter WDJB-MJHT                           ║
+║                                              ║
+║ ✦ Tip: select the code to copy it            ║
+╚══════════════════════════════════════════════╝

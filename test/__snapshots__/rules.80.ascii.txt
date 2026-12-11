@@ -1,0 +1,12 @@
++----------------------------------------------------+
+|                  How you level up                  |
++----------------------------------------------------+
+|                                                    |
+| * Commit pushed   -> +10 XP                        |
+| * PR merged       -> X Boss battle                 |
+| * PR review       -> +25 XP                        |
+| * Issue closed    -> [ok] Quest completed          |
+| * 7-day streak    -> ! XP multiplier (+50%)        |
+|                                                    |
+| Your real GitHub work is the game. No grinding.    |
++----------------------------------------------------+

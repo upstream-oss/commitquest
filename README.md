@@ -183,19 +183,19 @@ git clone https://github.com/<your-username>/commitquest.git
 cd commitquest
 ```
 
-### Step 3: Make sure you have Node.js 18+
+### Step 3: Make sure you have Node.js 22+
 
 ```bash
 node --version
 ```
 
-If that says `v18` or higher, skip ahead. Otherwise install it:
+If that says `v22` or higher, skip ahead. Otherwise install it:
 
 ```bash
 # Using nvm (recommended)
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-nvm install 18
-nvm use 18
+nvm install 22
+nvm use 22
 ```
 
 Or download it from [nodejs.org](https://nodejs.org).
@@ -210,6 +210,15 @@ npm test
 The test command runs loader tests and validates the full content directory.
 Errors include the filename, content type, content ID when available, and JSON
 property path.
+
+Working on code? These are the checks CI runs:
+
+```bash
+npm run lint        # ESLint, including engine/CLI boundary rules
+npm run typecheck   # tsc --noEmit over JSDoc types (checkJs)
+npm test            # content validation + unit, loader and CLI tests
+npm run test:cli    # spawns the real binary against the mock core
+```
 
 ### Step 5: Connect to upstream
 
@@ -236,6 +245,71 @@ git checkout -b add-segfault-serpent
 ```
 
 Make your change, run `npm test`, push, and open a PR.
+
+## CLI reference
+
+The terminal app is fully playable today against a deterministic **mock
+core** (no network, no tokens), so you can try every screen before the
+engine lands. `src/core.js` is the single switch to the real engine.
+
+```bash
+npx commitquest demo         # the whole story in ~40 seconds (--fast: ~20)
+npx commitquest              # dashboard (first run starts onboarding)
+```
+
+| Command | What it does |
+|---|---|
+| `commitquest` | Dashboard: character, boss, activity, quests and a menu (first run: onboarding) |
+| `commitquest init` | Run first-time setup again: intro, sign-in, first sync, character reveal |
+| `commitquest login` / `logout` | Sign in with a GitHub device code / sign out |
+| `commitquest sync [--user <login>]` | Fetch new activity, with step-by-step progress |
+| `commitquest profile` (alias `sheet`) | Character sheet with XP bar (portrait at ≥100 columns) |
+| `commitquest watch [--live]` | Activity feed: contributions turning into rewards |
+| `commitquest battle [id]` | Fight the boss your merged PR summoned |
+| `commitquest inventory` | Browse items; Enter/`e` equips or unequips |
+| `commitquest quests [--status active\|done]` | Active and completed quests |
+| `commitquest achievements` | Unlocked, in-progress and locked achievements |
+| `commitquest config [key] [value]` | `animation`, `color`, `ascii`, `onboarded` (true/false) |
+| `commitquest demo [--fast]` | Showcase mode against mock data |
+| `commitquest help [command]` | Help with examples for every command |
+
+**Global flags:** `--json` (one JSON document on stdout, no prompts), `--no-color`
+(also `NO_COLOR`; `FORCE_COLOR` forces it), `--ascii` (no box-drawing or block
+glyphs), `--no-animation` (final frames instantly), `--debug` (error codes and
+stack traces), `-v, --version`, `-h, --help`.
+
+**Keys:** `↑/↓` or `j/k` move · `←/→` or `h/l` tabs · `Enter` select · `1-9` jump ·
+`Esc`/`q` back (quit at the top) · `?` help · `Tab` next panel · `b` fight ·
+`e` equip · `s` skip animation · `Ctrl+C` always exits cleanly.
+
+Piped output, `CI` and `TERM=dumb` get plain text: no colors, spinners, cursor
+movement or prompts. Narrow terminals (down to 40 columns) and short ones get
+compact layouts automatically.
+
+**`--json` envelope** (also for errors):
+
+```json
+{ "ok": true, "data": {}, "meta": { "appVersion": "0.1.0", "schemaVersion": 1, "generatedAt": "..." }, "error": null }
+{ "ok": false, "data": null, "meta": { "appVersion": "0.1.0" }, "error": { "code": "CQ_RATE_LIMIT", "message": "...", "hint": "...", "details": { "retryAfter": 720 }, "exitCode": 3 } }
+```
+
+**Exit codes** (from the UX spec; they differ from PRD §13 and are pending ADR sign-off: decision D1 in `docs/contract-requests.md` §4; mapping in §2)
+
+| Code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | Unexpected error, usage error or unknown command (`CQ_UNKNOWN`, `CQ_USAGE`) |
+| 2 | Not signed in (`CQ_AUTH_*`, `CQ_SCOPE_MISSING`) |
+| 3 | GitHub rate limit (`CQ_RATE_LIMIT`) |
+| 4 | Can't reach GitHub (`CQ_NETWORK`, `CQ_GITHUB_ERROR`) |
+| 5 | Not found (`CQ_NOT_FOUND`) |
+| 6 | Local state is inconsistent (`CQ_STATE_CONFLICT`, `CQ_NOT_INITIALIZED`, `CQ_DATA_CORRUPT`, …) |
+| 130 | Cancelled (Ctrl+C, `CQ_CANCELLED`) |
+
+**Mock-core knobs** (development and tests): `CQ_MOCK_ERROR=<CODE>` makes every
+call fail with that error, `CQ_MOCK_SCENARIO=new` is a brand-new account,
+`CQ_MOCK_AUTH=0` starts signed out, `CQ_MOCK_HOME=<dir>` isolates saved
+settings, `CQ_MOCK_STEP_MS` sets sync step length.
 
 ## Picking your first quest
 

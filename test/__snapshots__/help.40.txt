@@ -1,0 +1,17 @@
+╔══════════════════════════════════════╗
+║               Keyboard               ║
+╠══════════════════════════════════════╣
+║ ↑/↓  j/k      move                   ║
+║ ←/→  h/l      switch tabs            ║
+║ Enter         select                 ║
+║ 1-9           jump to a menu item    ║
+║ Tab           next panel             ║
+║ b             fight the pending boss ║
+║ e             equip / unequip        ║
+║ s             skip animation         ║
+║ ?             toggle this help       ║
+║ q  Esc        back (quit at the top …║
+║ Ctrl+C        exit immediately       ║
+║                                      ║
+║ Press any key to close               ║
+╚══════════════════════════════════════╝

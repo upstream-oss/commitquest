@@ -3,21 +3,56 @@
   "version": "0.1.0",
   "description": "An RPG powered by your real GitHub activity",
   "type": "module",
-  "main": "src/index.js",
+  "main": "src/cli/program.js",
   "bin": {
-    "commitquest": "src/index.js"
+    "commitquest": "bin/commitquest.js"
   },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "start": "node src/index.js",
-    "test": "node --test && node scripts/validate.js"
+    "start": "node bin/commitquest.js",
+    "validate": "node scripts/validate.js",
+    "lint": "eslint .",
+    "format": "prettier --write bin src test eslint.config.js",
+    "format:check": "prettier --check bin src test eslint.config.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/**/*.test.js\" \"test/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage \"test/**/*.test.js\"",
+    "test": "npm run validate && npm run test:unit && npm run test:cli",
+    "demo": "node bin/commitquest.js demo",
+    "test:cli": "node --test \"test/cli/**/*.test.js\""
   },
-  "keywords": ["github", "rpg", "gamification", "cli"],
+  "keywords": [
+    "github",
+    "rpg",
+    "gamification",
+    "cli"
+  ],
   "license": "MIT",
-  "dependencies": {
-    "ajv": "^8.17.1"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/upstream-oss/commitquest.git"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "commander": "^14.0.3",
+    "string-width": "^9.0.0",
+    "strip-ansi": "^7.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
   }
 }

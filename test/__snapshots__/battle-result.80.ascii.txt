@@ -1,0 +1,10 @@
+X  BOSS BATTLE  Null Pointer Phantom  (spawned from PR #128)
+BOSS HP [..............................] 0%
+
+> git commit -m "fix: guard null deref"   -120
+> npm test  all checks passed   -140  critical!
+> git merge main   -160  FINAL BLOW
+
+* VICTORY *  Null Pointer Phantom defeated  +500 XP
+LEVEL UP!  12 --> 13  STR +2  INT +1  DEX +2  CON +1
++ ITEM UNLOCKED: Rubber Duck of Clarity (Legendary)

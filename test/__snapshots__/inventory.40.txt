@@ -1,0 +1,19 @@
+Inventory
+
+── Equipped ────────────────────────────
+  Weapon   empty
+  Offhand  Debugger’s Le… [Epic]
+  Head     empty
+  Body     empty
+  Trinket  Coffee of Inf… [Rare]
+
+── Bag (5) ─────────────────────────────
+▸ Refactor Blade [Rare]
+     Cuts spaghetti code into clean
+     modules. +10 STR.
+  Merge Conflic… [Rare]
+  Mechanical Ke… [Epic]
+  Lint Potion [Common]
+  Stack Trace S… [Common]
+
+↑/↓ move · Enter/e equip · q back

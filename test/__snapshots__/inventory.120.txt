@@ -1,0 +1,17 @@
+Inventory
+
+── Equipped ────────────────────────────                ┌──────────────────────────────────────────┐
+  Weapon   empty                                        │ Refactor Blade                           │
+  Offhand  Debugger’s Lens [Epic]                       │ [Rare] · Weapon                          │
+  Head     empty                                        ├──────────────────────────────────────────┤
+  Body     empty                                        │ Cuts spaghetti code into clean modules.  │
+  Trinket  Coffee of Infinite Focus [Rare]              │ +10 STR.                                 │
+                                                        │                                          │
+── Bag (5) ─────────────────────────────                │ Enter/e to equip                         │
+▸ Refactor Blade [Rare]                                 └──────────────────────────────────────────┘
+  Merge Conflict Shield [Rare]
+  Mechanical Keyboard [Epic]
+  Lint Potion [Common]
+  Stack Trace Scroll [Common]
+
+↑/↓ move · Enter/e equip · q back

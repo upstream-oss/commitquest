@@ -1,0 +1,8 @@
+Settings
+
+▸ Animations        on   animation · Spinners, reveals and battle effects
+  Colors            on   color · Truecolor/256/16-color output
+  ASCII mode        off  ascii · Plain ASCII glyphs (no box drawing)
+  Onboarding done   on   onboarded · Set to false to see the intro again
+
+↑/↓ move · Enter toggle · q back

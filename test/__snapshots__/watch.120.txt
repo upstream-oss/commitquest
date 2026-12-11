@@ -1,0 +1,9 @@
+developer123 · Lv 12 · XP 1882 / 4157   Buff: Focused ×1.5
+
+14:02  ● Commit pushed   acme/web-app         → +10 XP
+14:19  ● PR merged       acme/web-app#128     → ⚔ BOSS BATTLE TRIGGERED
+14:41  ● PR review       acme/api#54          → +25 XP
+15:07  ● Issue closed    acme/web-app#42      → ✔ QUEST COMPLETED
+9 days ● 7-day streak    commit calendar      → ⚡ XP MULTIPLIER ACTIVATED (+50%)
+
+⚔ Press B to fight now

@@ -1,0 +1,5 @@
+Sync [█████████████░░░░░░░░░░░░░░░░░] 46%
+
+✔ Authenticating with GitHub...             OAuth ok · scopes: repo, read:user
+✔ Fetching commits...                       128 commits
+⠹ Fetching pull requests...

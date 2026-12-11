@@ -1,0 +1,5 @@
+
+✖ Rate limit reached
+  GitHub rate limit reached.
+  → Try again in 12 minutes.
+

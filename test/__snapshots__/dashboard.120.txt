@@ -1,0 +1,23 @@
+COMMITQUEST  · Your GitHub Journey, Your RPG Adventure!                                                           v0.1.0
+
+┌─ Character ────────────────────────────────┐  ┌─ Boss ───────────────────────────────────────────────────────────────┐
+│ developer123  Full Stack Ranger            │  │ ⚔ Null Pointer Phantom                                               │
+│ Lv 12  XP [██████████░░░░░░░░░░░░░░] 44%   │  │ HP [████████████████████] 420/420                                    │
+│ 1847 / 4157 XP                             │  │ summoned by acme/web-app#128 · Press B to fight                      │
+│ ⚡ 9-day streak  ✦ Focused +50% XP         │  └──────────────────────────────────────────────────────────────────────┘
+└────────────────────────────────────────────┘
+                                                ┌─ Recent activity ────────────────────────────────────────────────────┐
+┌─ Menu ─────────────────────────────────────┐  │ 14:02  ● Commit pushed   acme/web-app         → +10 XP               │
+│▸ 1 Character stats & gear                  │  │ 14:19  ● PR merged       acme/web-app#128     → ⚔ BOSS BATTLE        │
+│  2 Activity                                │  │ 14:41  ● PR review       acme/api#54          → +25 XP               │
+│  3 Battle ⚡                               │  │ 15:07  ● Issue closed    acme/web-app#42      → ✔ QUEST DONE         │
+│  4 Inventory                               │  │ 9 days ● 7-day streak    commit calendar      → ⚡ XP +50%           │
+│  5 Quests                                  │  └──────────────────────────────────────────────────────────────────────┘
+│  6 Achievements                            │
+│  7 Sync                                    │  ┌─ Active quests ──────────────────────────────────────────────────────┐
+│  8 Settings                                │  │ Second Pair of Eyes                                 [█████░░░░░] 1/2 │
+│  9 Quit                                    │  │ Bug Hunter                                          [██████░░░░] 3/5 │
+└────────────────────────────────────────────┘  │ Polyglot                                            [██████░░░░] 2/3 │
+                                                └──────────────────────────────────────────────────────────────────────┘
+
+b fight · ↑/↓ or j/k move · Enter select · 1-9 jump · ? help · q back/quit

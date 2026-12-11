@@ -1,0 +1,21 @@
++--------------------------------------+
+|             COMMITQUEST              |
++--------------------------------------+
+| Name:   developer123                 |
+| Class:  Full Stack Ranger            |
+| Level:  12                           |
+| XP:     1847 / 4157                  |
+|                                      |
+| STR  24  Commit Volume               |
+| INT  18  PR Reviews                  |
+| DEX  31  Commit Streak               |
+| CON  15  Repo Diversity              |
+|                                      |
+| Streak: 9 Days                       |
+| Buff: Focused (+50% XP)              |
+|                                      |
+| Equipped Items:                      |
+| - Coffee of Infinite Focus           |
+| - Debugger’s Lens                    |
++--------------------------------------+
+ XP [##########..............] 44%

@@ -1,0 +1,42 @@
+COMMITQUEST
+
+┌─ Character ──────────────────────────────────────────────┐
+│ developer123  Full Stack Ranger                          │
+│ Lv 12  XP [██████████░░░░░░░░░░░░░░] 44%                 │
+│ 1847 / 4157 XP                                           │
+│ ⚡ 9-day streak  ✦ Focused +50% XP                       │
+└──────────────────────────────────────────────────────────┘
+
+┌─ Menu ───────────────────────────────────────────────────┐
+│▸ 1 Character stats & gear                                │
+│  2 Activity                                              │
+│  3 Battle ⚡                                             │
+│  4 Inventory                                             │
+│  5 Quests                                                │
+│  6 Achievements                                          │
+│  7 Sync                                                  │
+│  8 Settings                                              │
+│  9 Quit                                                  │
+└──────────────────────────────────────────────────────────┘
+
+┌─ Boss ───────────────────────────────────────────────────┐
+│ ⚔ Null Pointer Phantom                                   │
+│ HP [████████████████████] 420/420                        │
+│ summoned by acme/web-app#128 · Press B to fight          │
+└──────────────────────────────────────────────────────────┘
+
+┌─ Active quests ──────────────────────────────────────────┐
+│ Second Pair of Eyes                     [█████░░░░░] 1/2 │
+│ Bug Hunter                              [██████░░░░] 3/5 │
+│ Polyglot                                [██████░░░░] 2/3 │
+└──────────────────────────────────────────────────────────┘
+
+┌─ Recent activity ────────────────────────────────────────┐
+│ 14:02  ● Commit pushed acme/web-app       → +10 XP       │
+│ 14:19  ● PR merged     acme/web-app#128   → ⚔ BOSS BATTLE│
+│ 14:41  ● PR review     acme/api#54        → +25 XP       │
+│ 15:07  ● Issue closed  acme/web-app#42    → ✔ QUEST DONE │
+│ 9 days ● 7-day streak  commit calendar    → ⚡ XP +50%   │
+└──────────────────────────────────────────────────────────┘
+
+b fight · j/k · Enter · ? · q

@@ -1,0 +1,18 @@
+Quests    Active (3)   Done (2)
+
+▸ Second Pair of …  +40 XP
+   Review 2 pull requests from
+   teammates.
+   [████░░░░] 1/2
+
+  Bug Hunter  +50 XP
+   Close 5 issues across your
+   repositories.
+   [████░░░░] 3/5
+
+  Polyglot  +60 XP + Lint Potion
+   Contribute to 3 different
+   repositories this week.
+   [█████░░░] 2/3
+
+←/→ tabs · ↑/↓ move · q back
