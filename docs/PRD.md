@@ -286,6 +286,7 @@ Legend: **P0** = MVP, **P1** = v1.0 launch, **P2** = post-launch. Every requirem
 ## 9. Canonical game rules
 
 > These numbers are normative. Change via ADR + version bump; historical awards keep their values.
+> Decisions that pin values this section leaves open are recorded in [`docs/adr/ADR-0001-canonical-rules.md`](adr/ADR-0001-canonical-rules.md). The level values are also in `test/fixtures/levels.fixture.json`, which tests read instead of copying.
 
 ### 9.1 Levels
 
@@ -306,8 +307,8 @@ Legend: **P0** = MVP, **P1** = v1.0 launch, **P2** = post-launch. Every requirem
 | 8 | 1,852 | 411 |
 | 9 | 2,263 | 437 |
 | 10 | 2,700 | 462 |
-| 11 | 3,162 | 475 |
-| 12 | 3,637 | 520 |
+| 11 | 3,162 | 486 |
+| 12 | 3,648 | 509 |
 | 13 | 4,157 | 530 |
 | 14 | 4,687 | 551 |
 | 15 | 5,238 | 571 |
@@ -315,7 +316,7 @@ Legend: **P0** = MVP, **P1** = v1.0 launch, **P2** = post-launch. Every requirem
 | 17 | 6,400 | 609 |
 | 18 | 7,009 | 628 |
 | 19 | 7,637 | 645 |
-| 20 | 8,282 | 663 |
+| 20 | 8,282 | 662 |
 
 UI shows `xp.total`, `intoLevel = total − totalXpForLevel(level)`, `nextLevelXp`, and percent `intoLevel / (next − current)`.
 
@@ -344,7 +345,7 @@ UI shows `xp.total`, `intoLevel = total − totalXpForLevel(level)`, `nextLevelX
 
 **Exclusions:** bot accounts, merge commits ("Merge pull request…"), reverts count normally, force-push does not remove past awards, private repos only when opted in.
 
-**Daily caps:** first 20 commits/day at full XP, next 20 at 1 XP each, beyond 40 zero → max 220 XP/day from commits. Other activities are uncapped but naturally bounded.
+**Daily caps:** first 20 commits/day at full XP, next 20 at 1 XP each, beyond 40 zero → max 220 base XP/day from commits (before the streak multiplier and item bonus; ADR-0001 D2). Other activities are uncapped but naturally bounded.
 
 ### 9.3 Stats
 
@@ -375,7 +376,7 @@ Window = 30 days unless configured.
 | hard | 60–84 |
 | boss | 85–100 |
 
-- Monster: seeded pick among content monsters of that tier (fallback: nearest tier), seeded by `hash(prNodeId)`.
+- Monster: seeded pick among content monsters of that tier (fallback: nearest tier), seeded by `hash(prNodeId)` (FNV-1a of `battle:<prNodeId>`, mulberry32; ADR-0001 D5).
 - Player snapshot (as of merge): `maxHp = 50 + 5×level + 2×CON`; `atk = 5 + 1.5×STR + weaponFlat`; `def = 0.2×STR + 0.3×CON + gearDef`; `crit% = min(40, 5 + DEX)`.
 - Rounds: player first; seeded variance 0.85–1.15; crit ×1.5; `damage = max(1, round(atk×variance − def×0.5))`; max 30 rounds; tie-break by HP%.
 - Rewards: win → +10 XP, seeded loot roll, achievement progress. Loss → no XP, no item loss, flavor text. One battle per PR, ever.
@@ -584,7 +585,7 @@ Leaderboards, accounts, cloud sync, web/mobile, GitHub comments/actions from the
 
 ## 20. Appendix — examples of acceptance fixtures
 
-- **Level:** total XP 282 → L2; 283 → L3; 362 → L3 at 33%; 3637 → L12.
+- **Level:** total XP 282 → L2; 283 → L3; 362 → L3 at 33%; 3647 → L11; 3648 → L12 (`test/fixtures/levels.fixture.json`).
 - **Streak:** active Dec 1–5 → current 5, multiplier 1.25; skip Dec 6, active Dec 7 → current 1.
 - **Award:** 9-day streak, merged PR → `round(50 × 1.45) = 73` (item bonus 0).
 - **Dedupe:** sync twice over the same 5 events → second run `newActivities = 0`.
