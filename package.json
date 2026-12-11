@@ -14,6 +14,9 @@
   "keywords": ["github", "rpg", "gamification", "cli"],
   "license": "MIT",
   "dependencies": {
+    "@octokit/plugin-retry": "^8.1.1",
+    "@octokit/plugin-throttling": "^11.0.5",
+    "@octokit/rest": "^22.0.1",
     "ajv": "^8.17.1"
   },
   "repository": {
