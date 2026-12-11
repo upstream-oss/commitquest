@@ -3,5 +3,6 @@
   "name": "Branch Warmup",
   "description": "Make your first commit and set a new line of work in motion.",
   "xp_reward": 20,
-  "period": "daily"
+  "period": "daily",
+  "goal": { "counter": "commits", "count": 1 }
 }

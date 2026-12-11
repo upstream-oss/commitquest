@@ -1,6 +1,8 @@
 {
   "id": "tend-the-garden",
   "name": "Tend the Garden",
-  "description": "Contribute to a repository you have not worked in before.",
-  "xp_reward": 40
+  "description": "Contribute to three different repositories in one week.",
+  "xp_reward": 40,
+  "period": "weekly",
+  "goal": { "counter": "repos", "count": 3 }
 }

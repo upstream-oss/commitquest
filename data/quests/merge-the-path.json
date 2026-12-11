@@ -1,8 +1,9 @@
 {
   "id": "merge-the-path",
   "name": "Merge the Path",
-  "description": "Merge a reviewed pull request and deliver the change.",
+  "description": "Merge three pull requests this week.",
   "xp_reward": 50,
   "prerequisites": ["welcome-a-review"],
-  "period": "weekly"
+  "period": "weekly",
+  "goal": { "counter": "prs_merged", "count": 3 }
 }

@@ -40,6 +40,19 @@
       "type": "string",
       "enum": ["daily", "weekly", "monthly"],
       "description": "Optional future rotation cadence; omitted quests remain unrotated"
+    },
+    "goal": {
+      "type": "object",
+      "description": "What completes the quest: a counter over the quest period reaching count. Only quests with a goal are rotated (ADR-0001 D11)",
+      "required": ["counter", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "counter": {
+          "type": "string",
+          "enum": ["commits", "prs_opened", "prs_merged", "reviews", "issues_opened", "issues_closed", "active_days", "consecutive_days", "repos"]
+        },
+        "count": { "type": "integer", "minimum": 1, "maximum": 100 }
+      }
     }
   }
 }

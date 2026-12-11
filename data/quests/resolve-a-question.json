@@ -2,5 +2,7 @@
   "id": "resolve-a-question",
   "name": "Resolve a Question",
   "description": "Close an issue after its question or proposed change has been resolved.",
-  "xp_reward": 30
+  "xp_reward": 30,
+  "period": "daily",
+  "goal": { "counter": "issues_closed", "count": 1 }
 }

@@ -1,7 +1,8 @@
 {
   "id": "keep-the-streak",
   "name": "Keep the Streak",
-  "description": "Make at least one commit on three consecutive days.",
+  "description": "Be active on three consecutive days: a commit, pull request, review or closed issue each counts.",
   "xp_reward": 45,
-  "period": "weekly"
+  "period": "weekly",
+  "goal": { "counter": "consecutive_days", "count": 3 }
 }
