@@ -219,7 +219,8 @@ export const ENGINE_API_VERSION = 1
  *   gameplay: { streakActivity: 'any'|'commits', commitDailySoftCap: number,
  *               commitDailyHardCap: number, focusedAt: number, maxStreakMultiplier: number },
  *   display: { color: 'auto'|'always'|'never', unicode: 'auto'|'always'|'never',
- *              animation: boolean, width: 'auto'|number }
+ *              animation: boolean, width: 'auto'|number },
+ *   ui?: { onboarded: boolean, onboardingStep: string|null, seenBattles: string[], sound?: boolean }
  * }} ConfigDTO
  */
 

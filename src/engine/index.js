@@ -3,16 +3,13 @@
  * Public engine factory (#36). The CLI imports only this module and the shared
  * typedefs, never engine internals.
  *
- * The real engine isn't implemented yet (tracked in #39), so `createEngine` returns a
- * stub whose methods reject with CQ_UNKNOWN. Set COMMITQUEST_ENGINE=fake to use the
+ * `createEngine` returns the real engine (engine.js, #39). Set COMMITQUEST_ENGINE=fake to use the
  * in-memory fake engine instead; COMMITQUEST_FAKE_SCENARIO picks its scenario.
  *
- * The fake is imported statically because this factory must stay synchronous. The stub
- * reads only `env`, `clock` and `paths`; the other options are accepted for the real
- * engine and ignored for now.
+ * Both are imported statically because this factory must stay synchronous. The real engine reads
+ * `env`, `clock` and `paths`; the other options are accepted and ignored for now.
  */
-import { ENGINE_API_VERSION, ENGINE_AUTH_METHODS, ENGINE_METHODS } from '../shared/contracts.js'
-import { CommitQuestError } from '../shared/errors.js'
+import { createRealEngine } from './engine.js'
 import { createFakeEngine } from './testing/fake-engine.js'
 
 /** @typedef {import('../shared/contracts.js').Engine} Engine */
@@ -31,16 +28,6 @@ import { createFakeEngine } from './testing/fake-engine.js'
  * }} EngineOptions
  */
 
-/** @param {string} name */
-function notImplemented(name) {
-  return async () => {
-    throw new CommitQuestError('CQ_UNKNOWN', `The engine is not implemented yet (${name}).`, {
-      hint: 'Set COMMITQUEST_ENGINE=fake to try the CLI with sample data.',
-      details: { method: name },
-    })
-  }
-}
-
 /**
  * Synchronous and side-effect free: no network, no disk.
  * @param {EngineOptions} [options]
@@ -52,7 +39,5 @@ export function createEngine(options = {}) {
     const scenario = /** @type {any} */ (env.COMMITQUEST_FAKE_SCENARIO || 'mid-game')
     return createFakeEngine({ scenario, clock: options.clock, paths: options.paths })
   }
-  const methods = Object.fromEntries(ENGINE_METHODS.map((name) => [name, notImplemented(name)]))
-  const auth = Object.fromEntries(ENGINE_AUTH_METHODS.map((name) => [name, notImplemented(`auth.${name}`)]))
-  return /** @type {Engine} */ (/** @type {unknown} */ ({ apiVersion: ENGINE_API_VERSION, ...methods, auth }))
+  return createRealEngine({ env, clock: options.clock, paths: options.paths })
 }

@@ -30,6 +30,7 @@ export async function presentLogo(ctx, { tagline = TAGLINE, extra = [], rowMs = 
   const onAbort = () => cut.abort()
   ctx.signal.addEventListener('abort', onAbort, { once: true })
   term.hideCursor()
+  ctx.sound.play('boot')
   try {
     for (let r = 1; r <= 5 && !cut.signal.aborted; r += 1) {
       term.frame(renderLogo(ctx.ui(), { revealedRows: r, tagline, typed: 0 }))

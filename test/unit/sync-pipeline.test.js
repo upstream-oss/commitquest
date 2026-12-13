@@ -105,6 +105,21 @@ describe('normalize', () => {
     assert.equal(normalizeEvent(review(2), ctx).activity.payload.attribution, 'reviewed')
   })
 
+  it('a push with no size at all (GitHub dropped it) counts as one commit, an explicit zero stays empty', () => {
+    const bare = ev(
+      'PushEvent',
+      { ref: 'refs/heads/main', size: null, distinctSize: null, head: 'abc', before: 'def' },
+      '2026-12-01T10:00:00Z',
+    )
+    assert.equal(normalizeEvent(bare, ctx).activity.payload.units, 1)
+    const empty = ev(
+      'PushEvent',
+      { ref: 'refs/heads/main', size: 0, distinctSize: 0, head: 'abc' },
+      '2026-12-01T10:00:00Z',
+    )
+    assert.equal(normalizeEvent(empty, ctx).excluded, 'empty-push')
+  })
+
   it('excludes bots, other people, tag pushes, empty pushes, merges and other events', () => {
     const reason = (e) => normalizeEvent(e, ctx).excluded
     assert.equal(reason(push(1, undefined, { actor: 'dependabot[bot]' })), 'bot')

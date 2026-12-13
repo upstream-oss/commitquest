@@ -149,3 +149,23 @@ test('Ctrl+C (raw-mode keypress) exits 130 and restores the terminal', async () 
     assert.match(r.out, /\x1b\[\?25h(\x1b\[\?1049l)?\x1b\[0m$/, 'cursor restored last')
   }
 })
+
+test('duel: the animated arena plays, any key skips to the final transcript', async () => {
+  const r = await runTTY(['duel', 'rival'], { keys: ['x'] })
+  assert.equal(r.code, 0, r.err)
+  assert.ok(
+    r.frames.some((f) => /DUEL/.test(f) && /▄████▄/.test(f)),
+    'arena with two fighters drawn',
+  )
+  assert.match(r.last, /developer123 wins/)
+})
+
+test('duel piped: plain transcript, no ANSI, and --json is the result', async () => {
+  const { runBin } = await import('../support/run-bin.js')
+  const plain = runBin(['duel', 'rival'])
+  assert.equal(plain.code, 0, plain.stderr)
+  assert.match(plain.stdout, /DUEL.*developer123.*rival/s)
+  assert.doesNotMatch(plain.stdout, /\x1b\[/)
+  const j = JSON.parse(runBin(['duel', 'rival', '--json']).stdout)
+  assert.equal(j.data.winner, 'developer123')
+})

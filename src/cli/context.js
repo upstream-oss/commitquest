@@ -4,6 +4,8 @@
  * glyphs, terminal, clock, core, key reader. Commands receive only this.
  */
 import { createCore } from '../core.js'
+import { createSoundStore } from '../platform/sound-cache.js'
+import { createSound, silent } from '../ui/sound.js'
 import { realClock } from '../ui/clock.js'
 import { createGlyphs, detectAscii } from '../ui/glyphs.js'
 import { createKeyReader, nullKeyReader } from '../ui/keymap.js'
@@ -26,6 +28,7 @@ import { redactString } from './redact.js'
  *   core: import('../core-contract.js').Core,
  *   term: import('../ui/terminal.js').Terminal,
  *   clock: import('../ui/clock.js').Clock,
+ *   sound: { enabled: boolean, play(name: import('../ui/sound.js').SoundName): void },
  *   keys: import('../ui/keymap.js').KeyReader,
  *   signal: AbortSignal,
  *   ui: () => import('../ui/kit.js').UI,
@@ -35,7 +38,7 @@ import { redactString } from './redact.js'
  *   redact: (s: string) => string,
  *   jsonResult?: unknown,
  *   fromMenu?: boolean,
- *   applySettings: (s: { animation?: boolean, ascii?: boolean, color?: boolean }) => void,
+ *   applySettings: (s: { animation?: boolean, ascii?: boolean, color?: boolean, sound?: boolean }) => void,
  * }} Ctx
  */
 
@@ -46,6 +49,7 @@ import { redactString } from './redact.js'
  *   isTTY?: boolean, stdinIsTTY?: boolean,
  *   clock?: import('../ui/clock.js').Clock,
  *   core?: import('../core-contract.js').Core,
+ *   sound?: { enabled: boolean, play(name: import('../ui/sound.js').SoundName): void },
  *   keyInput?: any,
  *   signal?: AbortSignal,
  *   platform?: string,
@@ -59,7 +63,7 @@ const envOn = (env, k) => {
 }
 
 /**
- * @param {{ json?: boolean, debug?: boolean, color?: boolean, ascii?: boolean, animation?: boolean }} flags
+ * @param {{ json?: boolean, debug?: boolean, color?: boolean, ascii?: boolean, animation?: boolean, sound?: boolean }} flags
  * @param {Deps} deps
  * @returns {Promise<Ctx>}
  */
@@ -93,6 +97,18 @@ export async function createContext(flags, deps = {}) {
   const noColor = flags.color === false || (cfg.color === false && env.FORCE_COLOR === undefined)
   const colorLevel = json ? 0 : detectColorLevel({ isTTY, env, noColor, platform: deps.platform })
   const ascii = detectAscii({ ascii: Boolean(flags.ascii) || cfg.ascii === true, env, platform: deps.platform })
+  let soundOn = true
+  try {
+    soundOn = (await core.config.get('sound')) !== false
+  } catch {
+    /* default on */
+  }
+  // Tests inject key input; they never make noise unless they inject a sound too.
+  const sound =
+    deps.sound ??
+    (interactive && !deps.keyInput && soundOn && flags.sound !== false && !envOn(env, 'CQ_NO_SOUND')
+      ? createSound({ enabled: true, store: createSoundStore(), platform: deps.platform })
+      : silent)
   const animation = interactive && flags.animation !== false && cfg.animation !== false && !envOn(env, 'NO_ANIMATION')
 
   const term = createTerminal({ stdout, isTTY: isTTY && !json && !dumb, env, hooks: deps.hooks ?? true })
@@ -110,6 +126,7 @@ export async function createContext(flags, deps = {}) {
     core,
     term,
     clock,
+    sound,
     keys: nullKeyReader(),
     signal: controller.signal,
     ui: () => createUI({ theme, glyphs, ascii: ctx.caps.ascii, cols: term.cols(), rows: term.rows() }),
@@ -120,6 +137,12 @@ export async function createContext(flags, deps = {}) {
     },
     redact,
     applySettings: (st) => {
+      if (st.sound !== undefined && interactive && !deps.keyInput) {
+        ctx.sound =
+          st.sound && flags.sound !== false && !envOn(env, 'CQ_NO_SOUND')
+            ? createSound({ enabled: true, store: createSoundStore(), platform: deps.platform })
+            : silent
+      }
       if (st.animation !== undefined) ctx.caps.animation = interactive && st.animation && !envOn(env, 'NO_ANIMATION')
       if (st.ascii !== undefined) {
         ctx.caps.ascii = detectAscii({ ascii: st.ascii || Boolean(flags.ascii), env, platform: deps.platform })

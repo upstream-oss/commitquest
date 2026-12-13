@@ -418,6 +418,12 @@ export const SHAPES = Object.freeze({
       animation: 'boolean',
       width: anyOf(oneOf('auto'), 'number'),
     },
+    'ui?': {
+      onboarded: 'boolean',
+      onboardingStep: nullable('string'),
+      seenBattles: arrayOf('string'),
+      'sound?': 'boolean',
+    },
   },
   ExportResult: { path: 'string', bytes: 'integer', createdAt: 'date-time' },
   ErrorDTO: {

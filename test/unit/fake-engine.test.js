@@ -1,3 +1,7 @@
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { ENGINE_METHODS } from '../../src/shared/contracts.js'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { CommitQuestError, EXIT_CODES } from '../../src/shared/errors.js'
@@ -309,7 +313,7 @@ describe('dto shapes', () => {
   it('requires every equipment slot in InventoryDTO', async () => {
     const inventory = await createFakeEngine({ scenario: 'mid-game' }).listInventory()
     assert.deepEqual(checkShape(inventory, SHAPES.InventoryDTO), [])
-    const { body, ...rest } = inventory.equipped
+    const { body: _body, ...rest } = inventory.equipped
     assert.deepEqual(checkShape({ ...inventory, equipped: rest }, SHAPES.InventoryDTO), ['$.equipped.body: missing'])
   })
 
@@ -352,11 +356,12 @@ describe('fake engine: re-entrancy and scope', () => {
 })
 
 describe('createEngine', () => {
-  it('returns a stub with the full interface until the engine lands', async () => {
-    const engine = createEngine({ env: {} })
+  it('returns the real engine with the full interface, not set up until init', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'cq-engine-'))
+    const engine = createEngine({ env: { CQ_HOME: home }, paths: { configDir: home, dataDir: join(home, 'data') } })
     assert.equal(engine.apiVersion, 1)
-    await assert.rejects(engine.getProfile(), (err) => err.code === 'CQ_UNKNOWN' && Boolean(err.hint))
-    await assert.rejects(engine.auth.status(), (err) => err.code === 'CQ_UNKNOWN')
+    for (const name of ENGINE_METHODS) assert.equal(typeof engine[name], 'function', name)
+    await assert.rejects(engine.getProfile(), (err) => err.code === 'CQ_NOT_INITIALIZED' && Boolean(err.hint))
   })
 
   it('rejects an unknown COMMITQUEST_FAKE_SCENARIO with CQ_USAGE', () => {

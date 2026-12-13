@@ -312,6 +312,7 @@ export async function presentBattle(ctx, boss, result, { speed = 1 } = {}) {
       const amp = r.crit ? 2 : 1
       const from = hp
       hp = r.bossHpAfter
+      ctx.sound.play(r.actor === 'boss' ? 'hurt' : r.crit ? 'crit' : 'hit')
       await tween(600, (p, el) => {
         v.bossFlash = el < 100
         v.bossDx = el < (r.crit ? 320 : 200) ? (Math.floor(el / 40) % 2 ? amp : -amp) : 0
@@ -342,12 +343,14 @@ export async function presentBattle(ctx, boss, result, { speed = 1 } = {}) {
     }
     if (!skip.signal.aborted) {
       const res = resultLines(ui(), boss, result)
+      ctx.sound.play(result.victory ? 'victory' : 'defeat')
       // Victory line + hero hop.
       v.result = res.slice(0, 1)
       await tween(600, (_p, el) => (v.heroHop = result.victory && Math.floor(el / 150) % 2 === 0 ? 1 : 0))
       v.heroHop = 0
       // Level up + gold burst.
       if (result.leveledUp) {
+        ctx.sound.play('levelup')
         v.result = res.slice(0, 2)
         const L = arenaLayout(ui(), v)
         await tween(800, (_p, el) => {

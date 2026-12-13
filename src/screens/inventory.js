@@ -121,6 +121,7 @@ export async function presentInventory(ctx) {
         try {
           if (where === 'equipped') await ctx.core.inventory.unequip(item.id)
           else await ctx.core.inventory.equip(item.id)
+          ctx.sound.play('equip')
           inv = await ctx.core.inventory.list()
           const next = entries(inv).findIndex((e) => e.item.id === item.id)
           sel = Math.max(0, next)

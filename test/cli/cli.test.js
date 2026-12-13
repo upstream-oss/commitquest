@@ -135,6 +135,7 @@ test('config get/set/validate; logout → AUTH_REQUIRED; login', async () => {
   assert.deepEqual(JSON.parse(runBin(['config', '--json'], { env }).stdout).data, {
     animation: true,
     color: true,
+    sound: true,
     ascii: true,
     onboarded: false,
   })

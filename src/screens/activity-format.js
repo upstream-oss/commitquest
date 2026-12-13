@@ -12,7 +12,9 @@ export const COL_REF = 20
 const LABELS = {
   commit: 'Commit pushed',
   pr_merged: 'PR merged',
+  pr_opened: 'PR opened',
   review: 'PR review',
+  issue_opened: 'Issue opened',
   issue_closed: 'Issue closed',
   streak: '7-day streak',
 }

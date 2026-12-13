@@ -58,6 +58,9 @@ function pushUnits(e) {
     return { units: counted.length, reason: 'empty-push' }
   }
   const units = Number.isInteger(p.distinctSize) ? p.distinctSize : Number(p.size) || 0
+  // GitHub no longer sends commit counts with push events (only `before` and `head`). A push that reached a branch
+  // had at least one commit, so an unknown count is one, never zero. An explicit 0 (size or distinct_size) stays empty.
+  if (units === 0 && p.distinctSize == null && p.size == null && p.head) return { units: 1, reason: 'empty-push' }
   return { units, reason: 'empty-push' }
 }
 

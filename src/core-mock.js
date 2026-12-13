@@ -455,6 +455,67 @@ export function createMockCore(o = {}) {
         return clone(state.achievements)
       },
     },
+    duel: {
+      async run({ opponent, challenger = state.character.name }) {
+        await gate()
+        const hero = {
+          login: challenger,
+          level: 12,
+          stats: { str: 24, con: 15, dex: 31 },
+          maxHp: 140,
+          attack: 41,
+          defense: 9.3,
+          critChance: 36,
+          xp: 1847,
+          activities: 64,
+          activeDays: 19,
+          streakDays: 9,
+        }
+        const rival = {
+          login: opponent,
+          level: 11,
+          stats: { str: 22, con: 18, dex: 20 },
+          maxHp: 146,
+          attack: 38,
+          defense: 10.1,
+          critChance: 25,
+          xp: 1620,
+          activities: 51,
+          activeDays: 17,
+          streakDays: 4,
+        }
+        const hits = [
+          { who: hero, damage: 38, crit: false },
+          { who: rival, damage: 31, crit: false },
+          { who: hero, damage: 52, crit: true },
+          { who: rival, damage: 29, crit: false },
+          { who: hero, damage: 40, crit: false },
+          { who: rival, damage: 33, crit: false },
+          { who: hero, damage: 44, crit: false },
+        ]
+        /** @type {Record<string, number>} */
+        const hp = { [hero.login]: hero.maxHp, [rival.login]: rival.maxHp }
+        const rounds = hits.map(({ who, damage, crit }, i) => {
+          const target = who === hero ? rival : hero
+          hp[target.login] = Math.max(0, hp[target.login] - damage)
+          return { n: i + 1, attacker: who.login, defender: target.login, damage, crit, hp: { ...hp } }
+        })
+        return {
+          window: { from: '2026-11-14', to: '2026-12-13', days: 30 },
+          complete: true,
+          seed: 123456789,
+          rulesVersion: 1,
+          challenger: hero.login,
+          fighters: [
+            { ...hero, hpLeft: hp[hero.login] },
+            { ...rival, hpLeft: hp[rival.login] },
+          ],
+          rounds,
+          winner: hero.login,
+          endedBy: 'rounds',
+        }
+      },
+    },
     config: {
       async get(key) {
         return config[key]

@@ -168,8 +168,32 @@ test('listEvents pages up to maxPages × 100 and maps events', async () => {
     repo: { name: 'octo/app', id: 7 },
     createdAt: '2026-12-01T10:00:00Z',
     visibility: 'public',
-    payload: { ref: 'refs/heads/main', size: 2, distinctSize: null, head: null },
+    payload: { ref: 'refs/heads/main', size: 2, distinctSize: null, head: null, before: null },
   })
+})
+
+test('a push event without commit counts is sized from the compare API; a failed lookup keeps it uncounted', async () => {
+  const push = (id, repo, before) =>
+    ev(id, { repo: { id: 7, name: repo }, payload: { ref: 'refs/heads/main', before, head: 'h' + id } })
+  const { gh, fetch } = client({
+    'GET /users/octo/events/public': () =>
+      json(200, [push(1, 'octo/app', 'b1'), push(2, 'octo/gone', 'b2'), push(3, 'octo/app', '0'.repeat(40))]),
+    'GET /repos/octo/app/compare/b1...h1': () =>
+      json(200, {
+        ahead_by: 2,
+        commits: [{ commit: { message: 'feat: x\n\nbody' } }, { commit: { message: 'Merge branch main' } }],
+      }),
+  })
+  const r = await gh.listEvents({ username: 'octo' })
+  const byId = Object.fromEntries(r.events.map((e) => [e.id, e.payload]))
+  assert.equal(byId['1'].distinctSize, 2)
+  assert.deepEqual(
+    byId['1'].commits.map((c) => c.message),
+    ['feat: x', 'Merge branch main'],
+  )
+  assert.equal(byId['2'].distinctSize, null, 'lookup failed (404): left for normalize to count as one')
+  assert.equal(byId['3'].distinctSize, null, 'a new branch has no base to compare against')
+  assert.equal(fetch.calls.filter((c) => c.url.pathname.includes('/compare/')).length, 2)
 })
 
 test('listEvents stops early on a short page and de-duplicates ids', async () => {

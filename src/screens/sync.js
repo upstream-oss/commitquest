@@ -82,6 +82,7 @@ export async function presentSync(ctx, { user, summary = true } = {}) {
     const i = steps.findIndex((x) => x.id === s.id)
     if (i === -1) steps.push({ ...s })
     else steps[i] = { ...steps[i], ...s }
+    if (s.state === 'done') ctx.sound.play('tick')
     if (!animated && !ctx.caps.json && s.state !== 'start') ctx.out(renderStep(ctx.ui(), s))
     if (animated) draw()
   }
@@ -108,6 +109,7 @@ export async function presentSync(ctx, { user, summary = true } = {}) {
     const result = await ctx.core.sync.run({ user, onStep, onProgress })
     pct = 100
     settle()
+    if (result.xpGained > 0) ctx.sound.play('xp')
     if (summary && !ctx.caps.json) for (const l of renderSyncSummary(ctx.ui(), result)) ctx.out(l)
     return result
   } catch (e) {

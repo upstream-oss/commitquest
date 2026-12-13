@@ -70,6 +70,14 @@ export const COMMANDS = [
     load: () => import('../commands/battle.js'),
   },
   {
+    name: 'duel',
+    args: '<opponent> [challenger]',
+    summary: 'Duel another GitHub user on public activity (same inputs, same fight)',
+    options: [['--days <n>', 'activity window in days, 1 to 90 (default 30)']],
+    examples: ['commitquest duel torvalds', 'commitquest duel alice bob', 'commitquest duel alice --days 14 --json'],
+    load: () => import('../commands/duel.js'),
+  },
+  {
     name: 'inventory',
     summary: 'Browse, equip and unequip items',
     examples: ['commitquest inventory', 'commitquest inventory --json'],
@@ -187,6 +195,7 @@ export async function run(argv, deps = {}) {
     .addOption(new Option('--no-color', 'disable colors (also NO_COLOR)'))
     .addOption(new Option('--ascii', 'ASCII-only glyphs (no box drawing or blocks)'))
     .addOption(new Option('--no-animation', 'print final frames instantly'))
+    .addOption(new Option('--no-sound', 'turn off sound effects (also CQ_NO_SOUND)'))
     .addOption(new Option('--debug', 'show error codes and stack traces'))
     .allowExcessArguments(true)
     .exitOverride()
@@ -323,6 +332,7 @@ export async function run(argv, deps = {}) {
       const ui = c ? c.ui() : createUI({ theme: helpTheme, glyphs: helpGlyphs, ascii: helpAscii, cols })
       const lines = renderError(ui, failure, { debug: c?.caps.debug ?? preDebug, redact: (s) => redactString(s, env) })
       stderr.write(`${lines.join('\n')}\n`)
+      c?.sound.play('error')
     }
     return d.exitCode
   }

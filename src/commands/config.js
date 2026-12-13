@@ -11,6 +11,7 @@ import { screenLoop } from '../ui/screen.js'
 export const SETTINGS = Object.freeze([
   { key: 'animation', label: 'Animations', desc: 'Spinners, reveals and battle effects', def: true },
   { key: 'color', label: 'Colors', desc: 'Truecolor/256/16-color output', def: true },
+  { key: 'sound', label: 'Sound effects', desc: '8-bit effects in interactive terminals', def: true },
   { key: 'ascii', label: 'ASCII mode', desc: 'Plain ASCII glyphs (no box drawing)', def: false },
   { key: 'onboarded', label: 'Onboarding done', desc: 'Set to false to see the intro again', def: false },
 ])

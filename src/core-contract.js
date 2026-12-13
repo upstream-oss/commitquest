@@ -24,7 +24,7 @@
 /** @typedef {{ id: string, name: string, description: string, unlockedAt?: string, progress?: number, target?: number }} Achievement */
 /** @typedef {{ id: string, name: string, hp: number, maxHp: number, triggerRef: string }} Boss */
 /**
- * @typedef {{ type: 'commit'|'pr_merged'|'review'|'issue_closed'|'streak', at: string, repo: string,
+ * @typedef {{ type: 'commit'|'pr_opened'|'pr_merged'|'review'|'issue_opened'|'issue_closed'|'streak', at: string, repo: string,
  *   ref?: string, xp?: number, effect?: string }} ActivityEvent
  */
 /** @typedef {{ actor: 'hero'|'boss', action: string, damage: number, crit?: boolean, bossHpAfter: number }} BattleRound */
@@ -35,6 +35,22 @@
  */
 /** @typedef {{ id: string, label: string, state: 'start'|'done'|'error', detail?: string }} SyncStep */
 /** @typedef {{ commits: number, pullRequests: number, reviews: number, issuesClosed: number, xpGained: number, level: number, className: string }} SyncSummary */
+
+/**
+ * @typedef {{
+ *   login: string, level: number, stats: { str: number, con: number, dex: number }, maxHp: number,
+ *   attack: number, defense: number, critChance: number, hpLeft: number,
+ *   xp?: number, activities?: number, activeDays?: number, streakDays?: number
+ * }} DuelFighter
+ */
+/**
+ * @typedef {{
+ *   window: { from: string, to: string, days: number }, complete: boolean, seed: number, rulesVersion: number,
+ *   challenger?: string, fighters: DuelFighter[],
+ *   rounds: { n: number, attacker: string, defender: string, damage: number, crit: boolean, hp: Record<string, number> }[],
+ *   winner: string|null, endedBy: 'knockout'|'rounds'
+ * }} DuelResult
+ */
 
 /**
  * @typedef {{
@@ -53,6 +69,7 @@
  *   inventory: { list(): Promise<{ equipped: Item[], bag: Item[] }>, equip(itemId: string): Promise<void>, unequip(itemId: string): Promise<void> },
  *   quests: { list(o?: { status?: 'active'|'done' }): Promise<Quest[]> },
  *   achievements: { list(): Promise<Achievement[]> },
+ *   duel: { run(o: { opponent: string, challenger?: string, windowDays?: number }): Promise<DuelResult> },
  *   config: { get(key: string): Promise<unknown>, set(key: string, value: unknown): Promise<void> },
  * }} Core
  */

@@ -2,6 +2,7 @@ Settings
 
 > Animations        on   animation - Spinners, reveals and battle effects
   Colors            on   color - Truecolor/256/16-color output
+  Sound effects     off  sound - 8-bit effects in interactive terminals
   ASCII mode        off  ascii - Plain ASCII glyphs (no box drawing)
   Onboarding done   on   onboarded - Set to false to see the intro again
 
