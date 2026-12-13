@@ -95,10 +95,17 @@ export function createGithubClient({
   const secrets = token ? [token.reveal()] : []
 
   /** @type {typeof globalThis.fetch} */
-  const timedFetch = (url, init = {}) => {
+  const timedFetch = async (url, init = {}) => {
     const timeout = AbortSignal.timeout(timeoutMs)
     const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout
-    return fetchImpl(url, { ...init, signal })
+    // AbortSignal.timeout's timer is unref'd, and on Node 22 an await on a fetch that only that timer can end lets
+    // the event loop exit ("Promise resolution is still pending"). A ref'd timer holds the loop open meanwhile.
+    const keepAlive = setTimeout(() => {}, timeoutMs + 50)
+    try {
+      return await fetchImpl(url, { ...init, signal })
+    } finally {
+      clearTimeout(keepAlive)
+    }
   }
 
   /** Wait out a short rate limit once; longer ones fail fast as CQ_RATE_LIMIT. */
