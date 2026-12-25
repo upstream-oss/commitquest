@@ -1,0 +1,11 @@
+{
+  "id": "infinite-loop-hydra",
+  "name": "Infinite Loop Hydra",
+  "description": "Cut one head off and two more take its place — an ancient recursive beast trapped in a while(true) without a break condition.",
+  "difficulty": "boss",
+  "hp": 320,
+  "attack": 28,
+  "xp_reward": 250,
+  "drop": "coffee-of-infinite-focus",
+  "drop_chance": 0.25
+}
